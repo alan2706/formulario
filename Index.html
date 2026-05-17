@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario</title>
+    <!-- Vinculación del archivo CSS (Sesión 2) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="contenedor-formulario">
+        <h2>Registro</h2>
+        <form id="formularioRegistro">
+            
+            <div class="grupo-input">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <div class="grupo-input">
+                <label for="correo">Correo Electrónico:</label>
+                <!-- Aunque HTML5 tiene type="email", usamos JS para la validación manual -->
+                <input type="text" id="correo" name="correo">
+            </div>
+
+            <div class="grupo-input">
+                <label for="contrasena">Contraseña:</label>
+                <input type="password" id="contrasena" name="contrasena">
+            </div>
+
+            <button type="submit">Registrarse</button>
+
+        </form>
+    </div>
+
+    <!-- Vinculación del archivo JS (Sesión 3) -->
+    <script src="script.js"></script>
+</body>
+</html>

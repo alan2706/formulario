@@ -1,0 +1,66 @@
+/* Reseteo básico y tipografía */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    height: 100vh;
+    
+    /* Uso de Flexbox para centrar el formulario */
+    display: flex;
+    justify-content: center; /* Centrado horizontal */
+    align-items: center;     /* Centrado vertical */
+}
+
+/* Estilos de la tarjeta del formulario */
+.contenedor-formulario {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    border: 1px solid #e0e0e0;
+}
+
+h2 {
+    text-align: center;
+    color: #333333;
+    margin-top: 0;
+}
+
+/* Separación entre los campos */
+.grupo-input {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #555555;
+    font-size: 14px;
+}
+
+/* Estilos para los campos de entrada */
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Evita que el padding rompa el ancho del 100% */
+}
+
+/* Estilos del botón */
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}

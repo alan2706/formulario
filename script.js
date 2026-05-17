@@ -7,10 +7,11 @@ document.getElementById('formularioRegistro').addEventListener('submit', functio
     const contrasena = document.getElementById('contrasena').value;
 
     // 1. Validar que el correo no esté vacío
-    if (correo.trim() === '') {
-        alert('Error: El campo de correo no puede estar vacío.');
-        return; // Detiene la ejecución si hay error
+    if (nombre.trim() === '') {
+        alert('Error: El campo de nombre no puede estar vacío.');
+        return;
     }
+    const nombre = document.getElementById('nombre').value;
 
     // 2. Validar el formato correcto del correo usando una expresión regular simple
     const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

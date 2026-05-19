@@ -1,66 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Koho:wght@400;500;600;700&display=swap');
+
 /* Reseteo básico y tipografía */
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f9;
+    font-family: 'Koho', Arial, sans-serif;
+    background-color: #ebf6f4;
     margin: 0;
-    height: 100vh;
-    
-    /* Uso de Flexbox para centrar el formulario */
+    min-height: 100vh;
     display: flex;
     justify-content: center; /* Centrado horizontal */
     align-items: center;     /* Centrado vertical */
+    padding: 20px;
 }
 
 /* Estilos de la tarjeta del formulario */
 .contenedor-formulario {
-    background-color: #ffffff;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    width: 300px;
-    border: 1px solid #e0e0e0;
+    background-color: #f8fcfb;
+    padding: 32px;
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(58, 110, 106, 0.08);
+    width: 360px;
+    border: 1px solid #d6e9e4;
+}
+
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
 }
 
 h2 {
-    text-align: center;
-    color: #333333;
-    margin-top: 0;
+    margin: 0;
+    color: #2d5c56;
+    font-size: 24px;
 }
 
-/* Separación entre los campos */
+.boton-secundario {
+    background-color: transparent;
+    color: #2d5c56;
+    border: 1px solid #7fa9a1;
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.boton-secundario:hover {
+    background-color: rgba(125, 167, 158, 0.12);
+}
+
 .grupo-input {
-    margin-bottom: 15px;
+    margin-bottom: 18px;
 }
 
 label {
     display: block;
-    margin-bottom: 5px;
-    color: #555555;
-    font-size: 14px;
+    margin-bottom: 7px;
+    color: #516e6a;
+    font-size: 15px;
+    font-weight: 500;
 }
 
-/* Estilos para los campos de entrada */
 input {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #cccccc;
-    border-radius: 4px;
-    box-sizing: border-box; /* Evita que el padding rompa el ancho del 100% */
+    padding: 12px 14px;
+    border: 1px solid #c8ded8;
+    border-radius: 14px;
+    box-sizing: border-box;
+    background-color: #fdfefd;
+    color: #2f4f4a;
 }
 
-/* Estilos del botón */
+input:focus {
+    outline: none;
+    border-color: #88b5ac;
+    box-shadow: 0 0 0 4px rgba(136, 181, 172, 0.16);
+}
+
 button {
     width: 100%;
-    padding: 10px;
-    background-color: #007BFF;
+    padding: 12px;
+    background-color: #5cb8a4;
     color: white;
     border: none;
-    border-radius: 4px;
+    border-radius: 14px;
     cursor: pointer;
     font-size: 16px;
-    margin-top: 10px;
+    margin-top: 8px;
+    transition: background-color 0.2s ease;
 }
 
 button:hover {
-    background-color: #0056b3;
+    background-color: #499b8c;
+}
+
+.boton-login {
+    background-color: #9ac6b8;
+    color: #1f3f3a;
+}
+
+.boton-login:hover {
+    background-color: #7ca49a;
+}
+
+.oculto {
+    display: none;
+}
+
+.activo {
+    display: block;
+}
+
+.mensaje-exito,
+.mensaje-error {
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.mensaje-exito {
+    background-color: #e5f5ec;
+    color: #22694f;
+    border: 1px solid #b3dec6;
+}
+
+.mensaje-error {
+    background-color: #fde9e8;
+    color: #9f4138;
+    border: 1px solid #f1c2c0;
 }

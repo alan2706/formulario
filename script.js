@@ -1,34 +1,105 @@
-document.getElementById('formularioRegistro').addEventListener('submit', function(evento) {
-    // Evita que el formulario recargue la página automáticamente
+const formularioRegistro = document.getElementById('formularioRegistro');
+const formularioLogin = document.getElementById('formularioLogin');
+const botonLogin = document.getElementById('botonLogin');
+const tituloFormulario = document.getElementById('tituloFormulario');
+
+botonLogin.addEventListener('click', function() {
+    const esRegistroVisible = formularioRegistro.classList.contains('activo');
+
+    if (esRegistroVisible) {
+        formularioRegistro.classList.remove('activo');
+        formularioRegistro.classList.add('oculto');
+        formularioLogin.classList.remove('oculto');
+        formularioLogin.classList.add('activo');
+        tituloFormulario.textContent = 'Login';
+        botonLogin.textContent = 'Volver a registro';
+    } else {
+        formularioLogin.classList.remove('activo');
+        formularioLogin.classList.add('oculto');
+        formularioRegistro.classList.remove('oculto');
+        formularioRegistro.classList.add('activo');
+        tituloFormulario.textContent = 'Registro';
+        botonLogin.textContent = 'Ir a login';
+    }
+});
+
+function mostrarAlertaPersonalizada(mensaje, tipo) {
+    const contenedor = document.createElement('div');
+    contenedor.textContent = mensaje;
+    contenedor.className = tipo === 'error' ? 'mensaje-error' : 'mensaje-exito';
+    const formularioActivo = document.querySelector('form.activo');
+
+    // Eliminar mensajes previos
+    const mensajePrevio = formularioActivo.querySelector('.mensaje-error, .mensaje-exito');
+    if (mensajePrevio) {
+        mensajePrevio.remove();
+    }
+
+    formularioActivo.appendChild(contenedor);
+}
+
+function validarCorreo(correo) {
+    const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return regexCorreo.test(correo);
+}
+
+formularioRegistro.addEventListener('submit', function(evento) {
     evento.preventDefault();
 
-    // Capturar los valores de los campos
+    const nombre = document.getElementById('nombre').value;
     const correo = document.getElementById('correo').value;
     const contrasena = document.getElementById('contrasena').value;
 
-    // 1. Validar que el correo no esté vacío
     if (nombre.trim() === '') {
-        alert('Error: El campo de nombre no puede estar vacío.');
-        return;
-    }
-    const nombre = document.getElementById('nombre').value;
-
-    // 2. Validar el formato correcto del correo usando una expresión regular simple
-    const regexCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!regexCorreo.test(correo)) {
-        alert('Error: Por favor, introduce un correo electrónico válido.');
+        mostrarAlertaPersonalizada('El nombre no puede quedar vacío.', 'error');
         return;
     }
 
-    // 3. Validar que la contraseña tenga mínimo 8 caracteres
+    if (nombre.length < 3) {
+        mostrarAlertaPersonalizada('El nombre debe tener al menos 3 caracteres.', 'error');
+        return;
+    }
+
+    if (!validarCorreo(correo)) {
+        mostrarAlertaPersonalizada('Introduce un correo electrónico válido.', 'error');
+        return;
+    }
+
     if (contrasena.length < 8) {
-        alert('Error: La contraseña debe tener al menos 8 caracteres.');
+        mostrarAlertaPersonalizada('La contraseña debe tener al menos 8 caracteres.', 'error');
         return;
     }
 
-    // Si todo es correcto, se muestra una alerta de éxito
-    alert('¡Registro exitoso! Todos los datos son válidos.');
-    
-    // Opcional: Aquí se podría limpiar el formulario
-    // this.reset();
+    if (/\s/.test(contrasena)) {
+        mostrarAlertaPersonalizada('La contraseña no puede contener espacios.', 'error');
+        return;
+    }
+
+    mostrarAlertaPersonalizada('Registro exitoso. Bienvenido/a, ' + nombre + '!', 'exito');
+    formularioRegistro.reset();
+});
+
+formularioLogin.addEventListener('submit', function(evento) {
+    evento.preventDefault();
+
+    const correoLogin = document.getElementById('correoLogin').value;
+    const contrasenaLogin = document.getElementById('contrasenaLogin').value;
+
+    if (correoLogin.trim() === '' || contrasenaLogin.trim() === '') {
+        mostrarAlertaPersonalizada('Ambos campos del login son obligatorios.', 'error');
+        return;
+    }
+
+    if (!validarCorreo(correoLogin)) {
+        mostrarAlertaPersonalizada('Por favor introduce un correo válido para login.', 'error');
+        return;
+    }
+
+    if (contrasenaLogin.length < 8) {
+        mostrarAlertaPersonalizada('La contraseña de acceso debe tener al menos 8 caracteres.', 'error');
+        return;
+    }
+
+    mostrarAlertaPersonalizada('¡Login correcto! Has ingresado con éxito.', 'exito');
+    formularioLogin.reset();
 });

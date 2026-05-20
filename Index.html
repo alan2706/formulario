@@ -10,9 +10,12 @@
 <body>
 
     <div class="contenedor-formulario">
-        <h2>Registro</h2>
-        <form id="formularioRegistro">
-            
+        <div class="form-header">
+            <h2 id="tituloFormulario">Registro</h2>
+            <button id="botonLogin" type="button" class="boton-secundario">Ir a login</button>
+        </div>
+
+        <form id="formularioRegistro" class="activo">
             <div class="grupo-input">
                 <label for="nombre">Nombre:</label>
                 <input type="text" id="nombre" name="nombre" required>
@@ -20,7 +23,6 @@
 
             <div class="grupo-input">
                 <label for="correo">Correo Electrónico:</label>
-                <!-- Aunque HTML5 tiene type="email", usamos JS para la validación manual -->
                 <input type="text" id="correo" name="correo">
             </div>
 
@@ -30,7 +32,20 @@
             </div>
 
             <button type="submit">Registrarse</button>
+        </form>
 
+        <form id="formularioLogin" class="oculto">
+            <div class="grupo-input">
+                <label for="correoLogin">Correo Electrónico:</label>
+                <input type="text" id="correoLogin" name="correoLogin">
+            </div>
+
+            <div class="grupo-input">
+                <label for="contrasenaLogin">Contraseña:</label>
+                <input type="password" id="contrasenaLogin" name="contrasenaLogin">
+            </div>
+
+            <button type="submit" class="boton-login">Iniciar sesión</button>
         </form>
     </div>
 
